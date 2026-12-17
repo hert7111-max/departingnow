@@ -16,7 +16,7 @@ export function makeCamp(scene:T.Scene){
   scene.background=new T.Color('#101729')
   scene.fog=new T.FogExp2('#152136',.017)
   // The camera never rotates. Sample only the sky above the photographed ridge.
-  const photo=new T.TextureLoader().load('./mongolia-night.jpg')
+  const photo=new T.TextureLoader().load(`${import.meta.env.BASE_URL}mongolia-night.jpg`)
   photo.colorSpace=T.SRGBColorSpace
   photo.wrapS=T.MirroredRepeatWrapping
   const sky=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({

@@ -9,6 +9,18 @@ npm run build
 npm test
 ```
 
+## GitHub Pages 배포
+
+1. [저장소의 Settings → Pages](https://github.com/hert7111-max/departingnow/settings/pages)에서 **Build and deployment → Source → GitHub Actions**를 선택합니다.
+2. 배포 워크플로가 포함된 변경 사항을 커밋하고 `main`에 푸시합니다. 이후 `main`에 푸시할 때마다 Node.js 24에서 `npm ci`, `npm run build`를 실행하고 `dist/`를 자동 배포합니다.
+3. [Actions 탭](https://github.com/hert7111-max/departingnow/actions)에서 **Deploy to GitHub Pages**의 성공 여부를 확인합니다. 같은 화면의 **Run workflow**로 `main`을 수동 배포할 수도 있습니다. 기본 주소는 `https://hert7111-max.github.io/departingnow/`입니다.
+
+워크플로는 Pages에서 사이트 경로를 읽어 Vite 빌드에 전달합니다. 같은 경로로 로컬 빌드를 확인하려면 `npm run build -- --base=/departingnow/`와 `npm run preview -- --base=/departingnow/`를 차례로 실행합니다.
+
+YouTube 키워드 검색을 사용하려면 **Settings → Secrets and variables → Actions → Variables**에 `VITE_YOUTUBE_API_KEY`를 추가한 뒤 다시 배포합니다. 이 값은 브라우저 번들에 포함됩니다. Google Cloud에서 키를 배포 사이트의 출처(`https://hert7111-max.github.io`)와 YouTube Data API v3로 제한하세요. YouTube 영상 URL은 키 없이 대기열에 추가할 수 있습니다.
+
+## 사용 방법
+
 카메라는 HTTPS 또는 localhost에서 사용합니다. 개발 서버는 사용자가 직접 `npm run dev`로 실행합니다.
 
 1. 왼쪽 위 **Enable camera**를 누르고 브라우저 카메라 권한을 허용합니다.
